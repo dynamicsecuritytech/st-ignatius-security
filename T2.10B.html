@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T2.10B — St. Ignatius Camera Plan (November 2026)</title>
+<title>T2.10B — St. Ignatius Security Device Plan (November 2026)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #1a1a2e; color: #eee; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
   #toolbar { background: #16213e; padding: 8px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #0f3460; flex-shrink: 0; }
   #toolbar h1 { font-size: 14px; color: #e94560; letter-spacing: 1px; margin-right: 10px; }
   #toolbar span { font-size: 12px; color: #aaa; }
-  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; }
+  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #zoom-controls { display: flex; gap: 6px; margin-left: auto; }
   #zoom-controls button { background: #0f3460; border: 1px solid #e94560; color: #eee; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
   #zoom-controls button:hover { background: #e94560; }
@@ -25,7 +25,8 @@
 <body>
 <div id="toolbar">
   <h1>ST. IGNATIUS — T2.10B</h1>
-  <div id="cam-info">No camera selected</div>
+  <div id="cam-info">No device selected</div>
+  <a href="index.html" style="color:#4fc3f7;font-size:12px">Device Index</a>
   <span>Scroll/pinch to zoom · Drag to pan</span>
   <div id="zoom-controls">
     <button onclick="zoomBy(1.5)">＋</button>
@@ -47,224 +48,8 @@ const IMG_H = 5052;
 const BASE_URL = "https://dynamicsecuritytech.github.io/st-ignatius-security";
 
 // Camera coordinates on the image (pixels at 3.0x scale)
-const CAM_COORDS = {
-  "K00-04": {
-    "x": 1139,
-    "y": 2926,
-    "bx0": 1091,
-    "by0": 2901,
-    "bx1": 1187,
-    "by1": 2951
-  },
-  "K00-01": {
-    "x": 1138,
-    "y": 3247,
-    "bx0": 1090,
-    "by0": 3222,
-    "bx1": 1186,
-    "by1": 3271
-  },
-  "K00-10": {
-    "x": 4769,
-    "y": 1886,
-    "bx0": 4721,
-    "by0": 1861,
-    "bx1": 4817,
-    "by1": 1911
-  },
-  "K00-14": {
-    "x": 6010,
-    "y": 2865,
-    "bx0": 5962,
-    "by0": 2841,
-    "bx1": 6058,
-    "by1": 2890
-  },
-  "K00-16": {
-    "x": 6010,
-    "y": 3683,
-    "bx0": 5962,
-    "by0": 3658,
-    "bx1": 6058,
-    "by1": 3708
-  },
-  "K00-13": {
-    "x": 4532,
-    "y": 4271,
-    "bx0": 4484,
-    "by0": 4246,
-    "bx1": 4581,
-    "by1": 4296
-  },
-  "WR-00-03": {
-    "x": 1139,
-    "y": 2485,
-    "bx0": 1091,
-    "by0": 2460,
-    "bx1": 1187,
-    "by1": 2510
-  },
-  "WR-00-02": {
-    "x": 1139,
-    "y": 2686,
-    "bx0": 1091,
-    "by0": 2662,
-    "bx1": 1187,
-    "by1": 2711
-  },
-  "WR-00-04": {
-    "x": 1139,
-    "y": 2812,
-    "bx0": 1091,
-    "by0": 2788,
-    "bx1": 1187,
-    "by1": 2837
-  },
-  "WR-00-06": {
-    "x": 1139,
-    "y": 3929,
-    "bx0": 1091,
-    "by0": 3905,
-    "bx1": 1187,
-    "by1": 3954
-  },
-  "WR-00-07": {
-    "x": 1916,
-    "y": 4207,
-    "bx0": 1868,
-    "by0": 4182,
-    "bx1": 1964,
-    "by1": 4232
-  },
-  "WR-00-08": {
-    "x": 1993,
-    "y": 4271,
-    "bx0": 1945,
-    "by0": 4246,
-    "bx1": 2041,
-    "by1": 4296
-  },
-  "WR-00-09": {
-    "x": 2757,
-    "y": 4207,
-    "bx0": 2709,
-    "by0": 4182,
-    "bx1": 2805,
-    "by1": 4232
-  },
-  "WR-00-10": {
-    "x": 2881,
-    "y": 4207,
-    "bx0": 2833,
-    "by0": 4182,
-    "bx1": 2930,
-    "by1": 4232
-  },
-  "WR-00-11": {
-    "x": 2998,
-    "y": 4207,
-    "bx0": 2950,
-    "by0": 4182,
-    "bx1": 3047,
-    "by1": 4232
-  },
-  "WR-00-12": {
-    "x": 3115,
-    "y": 4271,
-    "bx0": 3067,
-    "by0": 4246,
-    "bx1": 3163,
-    "by1": 4296
-  },
-  "WR-00-13": {
-    "x": 3194,
-    "y": 4335,
-    "bx0": 3146,
-    "by0": 4310,
-    "bx1": 3242,
-    "by1": 4360
-  },
-  "WR-00-18": {
-    "x": 4464,
-    "y": 4335,
-    "bx0": 4416,
-    "by0": 4310,
-    "bx1": 4512,
-    "by1": 4360
-  },
-  "WR-00-19": {
-    "x": 6010,
-    "y": 2493,
-    "bx0": 5962,
-    "by0": 2468,
-    "bx1": 6058,
-    "by1": 2518
-  },
-  "WR-00-17": {
-    "x": 3910,
-    "y": 1886,
-    "bx0": 3862,
-    "by0": 1861,
-    "bx1": 3958,
-    "by1": 1911
-  },
-  "WR-00-21": {
-    "x": 3072,
-    "y": 1886,
-    "bx0": 3024,
-    "by0": 1861,
-    "bx1": 3120,
-    "by1": 1911
-  },
-  "WR-00-15": {
-    "x": 3072,
-    "y": 1813,
-    "bx0": 3024,
-    "by0": 1788,
-    "bx1": 3120,
-    "by1": 1838
-  },
-  "WR-00-14": {
-    "x": 3252,
-    "y": 1886,
-    "bx0": 3204,
-    "by0": 1861,
-    "bx1": 3300,
-    "by1": 1911
-  },
-  "WR-00-16": {
-    "x": 2909,
-    "y": 1886,
-    "bx0": 2861,
-    "by0": 1861,
-    "bx1": 2957,
-    "by1": 1911
-  },
-  "WR-00-01": {
-    "x": 1139,
-    "y": 2085,
-    "bx0": 1091,
-    "by0": 2060,
-    "bx1": 1187,
-    "by1": 2110
-  },
-  "WR-00-05": {
-    "x": 1139,
-    "y": 3584,
-    "bx0": 1091,
-    "by0": 3559,
-    "bx1": 1187,
-    "by1": 3609
-  },
-  "WR-00-20": {
-    "x": 6010,
-    "y": 3349,
-    "bx0": 5962,
-    "by0": 3324,
-    "bx1": 6058,
-    "by1": 3374
-  }
-};
+const CAM_COORDS = {"CR-00-01": {"x": 1643, "y": 1886, "bx0": 1595, "by0": 1861, "bx1": 1691, "by1": 1911}, "LA-00-01": {"x": 2082, "y": 1886, "bx0": 2034, "by0": 1861, "bx1": 2130, "by1": 1911}, "LA-00-02": {"x": 1139, "y": 2405, "bx0": 1091, "by0": 2380, "bx1": 1187, "by1": 2430}, "WR-00-03": {"x": 1139, "y": 2485, "bx0": 1091, "by0": 2460, "bx1": 1187, "by1": 2510}, "WR-00-02": {"x": 1139, "y": 2686, "bx0": 1091, "by0": 2662, "bx1": 1187, "by1": 2711}, "WR-00-04": {"x": 1139, "y": 2812, "bx0": 1091, "by0": 2788, "bx1": 1187, "by1": 2837}, "CR-00-02": {"x": 1139, "y": 2868, "bx0": 1091, "by0": 2843, "bx1": 1187, "by1": 2892}, "CR-00-03": {"x": 1139, "y": 3039, "bx0": 1091, "by0": 3014, "bx1": 1187, "by1": 3063}, "DH-00-01": {"x": 1139, "y": 3308, "bx0": 1091, "by0": 3283, "bx1": 1187, "by1": 3333}, "LA-00-03": {"x": 1139, "y": 3401, "bx0": 1091, "by0": 3377, "bx1": 1187, "by1": 3426}, "WR-00-06": {"x": 1139, "y": 3929, "bx0": 1091, "by0": 3905, "bx1": 1187, "by1": 3954}, "WR-00-07": {"x": 1916, "y": 4207, "bx0": 1868, "by0": 4182, "bx1": 1964, "by1": 4232}, "WR-00-08": {"x": 1993, "y": 4271, "bx0": 1945, "by0": 4246, "bx1": 2041, "by1": 4296}, "CR-00-04": {"x": 2336, "y": 4207, "bx0": 2288, "by0": 4182, "bx1": 2384, "by1": 4232}, "WR-00-09": {"x": 2757, "y": 4207, "bx0": 2709, "by0": 4182, "bx1": 2805, "by1": 4232}, "WR-00-10": {"x": 2881, "y": 4207, "bx0": 2833, "by0": 4182, "bx1": 2930, "by1": 4232}, "WR-00-11": {"x": 2998, "y": 4207, "bx0": 2950, "by0": 4182, "bx1": 3047, "by1": 4232}, "CR-00-05": {"x": 3115, "y": 4207, "bx0": 3067, "by0": 4182, "bx1": 3163, "by1": 4232}, "WR-00-12": {"x": 3115, "y": 4271, "bx0": 3067, "by0": 4246, "bx1": 3163, "by1": 4296}, "WR-00-13": {"x": 3194, "y": 4335, "bx0": 3146, "by0": 4310, "bx1": 3242, "by1": 4360}, "CR-00-07": {"x": 3470, "y": 4207, "bx0": 3422, "by0": 4182, "bx1": 3519, "by1": 4232}, "CR-00-08": {"x": 3727, "y": 4271, "bx0": 3679, "by0": 4246, "bx1": 3775, "by1": 4296}, "CR-00-09": {"x": 3856, "y": 4207, "bx0": 3808, "by0": 4182, "bx1": 3904, "by1": 4232}, "CR-00-10": {"x": 4074, "y": 4271, "bx0": 4026, "by0": 4246, "bx1": 4122, "by1": 4296}, "MD-00-01": {"x": 3726, "y": 4207, "bx0": 3678, "by0": 4182, "bx1": 3774, "by1": 4232}, "CR-00-11": {"x": 4093, "y": 4207, "bx0": 4045, "by0": 4182, "bx1": 4141, "by1": 4232}, "WR-00-18": {"x": 4464, "y": 4335, "bx0": 4416, "by0": 4310, "bx1": 4512, "by1": 4360}, "DH-00-02": {"x": 4567, "y": 4207, "bx0": 4519, "by0": 4182, "bx1": 4615, "by1": 4232}, "LA-00-04": {"x": 4722, "y": 4271, "bx0": 4674, "by0": 4246, "bx1": 4770, "by1": 4296}, "CR-00-12": {"x": 4747, "y": 4207, "bx0": 4699, "by0": 4182, "bx1": 4795, "by1": 4232}, "CR-00-13": {"x": 4926, "y": 4207, "bx0": 4878, "by0": 4182, "bx1": 4974, "by1": 4232}, "CR-00-14": {"x": 6010, "y": 3759, "bx0": 5962, "by0": 3734, "bx1": 6058, "by1": 3784}, "CR-00-17": {"x": 6010, "y": 3229, "bx0": 5962, "by0": 3204, "bx1": 6058, "by1": 3253}, "CR-00-16": {"x": 6010, "y": 3082, "bx0": 5962, "by0": 3058, "bx1": 6058, "by1": 3107}, "CR-00-15": {"x": 6010, "y": 2982, "bx0": 5962, "by0": 2957, "bx1": 6058, "by1": 3007}, "MD-00-02": {"x": 6010, "y": 2926, "bx0": 5962, "by0": 2901, "bx1": 6058, "by1": 2951}, "WR-00-19": {"x": 6010, "y": 2493, "bx0": 5962, "by0": 2468, "bx1": 6058, "by1": 2518}, "WR-00-17": {"x": 3910, "y": 1886, "bx0": 3862, "by0": 1861, "bx1": 3958, "by1": 1911}, "WR-00-21": {"x": 3072, "y": 1886, "bx0": 3024, "by0": 1861, "bx1": 3120, "by1": 1911}, "WR-00-15": {"x": 3072, "y": 1813, "bx0": 3024, "by0": 1788, "bx1": 3120, "by1": 1838}, "WR-00-14": {"x": 3252, "y": 1886, "bx0": 3204, "by0": 1861, "bx1": 3300, "by1": 1911}, "WR-00-16": {"x": 2909, "y": 1886, "bx0": 2861, "by0": 1861, "bx1": 2957, "by1": 1911}, "KP-00-01": {"x": 5010, "y": 1886, "bx0": 4962, "by0": 1861, "bx1": 5058, "by1": 1911}, "LCD-00-02": {"x": 4575, "y": 1886, "bx0": 4527, "by0": 1861, "bx1": 4623, "by1": 1911}, "WR-00-01": {"x": 1139, "y": 2085, "bx0": 1091, "by0": 2060, "bx1": 1187, "by1": 2110}, "DC-00-01": {"x": 1139, "y": 3096, "bx0": 1091, "by0": 3071, "bx1": 1187, "by1": 3121}, "LCD-00-01": {"x": 1139, "y": 3498, "bx0": 1091, "by0": 3473, "bx1": 1187, "by1": 3523}, "WR-00-05": {"x": 1139, "y": 3584, "bx0": 1091, "by0": 3559, "bx1": 1187, "by1": 3609}, "DC-00-03": {"x": 4312, "y": 4271, "bx0": 4264, "by0": 4246, "bx1": 4361, "by1": 4296}, "DC-00-12": {"x": 6010, "y": 3929, "bx0": 5962, "by0": 3904, "bx1": 6058, "by1": 3954}, "DC-00-11": {"x": 6010, "y": 3605, "bx0": 5962, "by0": 3580, "bx1": 6058, "by1": 3630}, "DC-00-10": {"x": 6010, "y": 3505, "bx0": 5962, "by0": 3481, "bx1": 6058, "by1": 3530}, "DC-00-09": {"x": 6010, "y": 3418, "bx0": 5962, "by0": 3393, "bx1": 6058, "by1": 3443}, "KP-00-02": {"x": 6010, "y": 3290, "bx0": 5962, "by0": 3265, "bx1": 6058, "by1": 3315}, "WR-00-20": {"x": 6010, "y": 3349, "bx0": 5962, "by0": 3324, "bx1": 6058, "by1": 3374}, "DC-00-08": {"x": 6010, "y": 3155, "bx0": 5962, "by0": 3130, "bx1": 6058, "by1": 3180}, "DC-00-07": {"x": 6010, "y": 2772, "bx0": 5962, "by0": 2747, "bx1": 6058, "by1": 2797}, "DC-00-06": {"x": 5534, "y": 1886, "bx0": 5486, "by0": 1861, "bx1": 5582, "by1": 1911}, "DC-00-05": {"x": 5243, "y": 1886, "bx0": 5195, "by0": 1861, "bx1": 5291, "by1": 1911}, "DC-00-04": {"x": 4219, "y": 1886, "bx0": 4171, "by0": 1861, "bx1": 4267, "by1": 1911}, "DC-00-02": {"x": 3252, "y": 1827, "bx0": 3204, "by0": 1802, "bx1": 3300, "by1": 1852}};
+const DEV_INFO = {"CR-00-01": "Card Reader Door \u00b7 Door/Room L81", "LA-00-01": "Local Audible Alarm \u00b7 Door/Room L81", "LA-00-02": "Local Audible Alarm \u00b7 Door/Room LE5", "WR-00-03": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room LR3", "WR-00-02": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L76B", "WR-00-04": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room LR4", "CR-00-02": "Card Reader Door \u00b7 Door/Room LT1", "CR-00-03": "Card Reader, Elevator (Hall Call) \u00b7 Door/Room ELEV 1", "DH-00-01": "Door Hardware \u00b7 Door/Room LS1", "LA-00-03": "Local Audible Alarm \u00b7 Door/Room LS1", "WR-00-06": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L51", "WR-00-07": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L74", "WR-00-08": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L73", "CR-00-04": "Card Reader Door \u00b7 Door/Room L72", "WR-00-09": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L52A1", "WR-00-10": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L52", "WR-00-11": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L53", "CR-00-05": "Card Reader Door \u00b7 Door/Room L71", "WR-00-12": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L65A", "WR-00-13": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L53A1", "CR-00-07": "Card Reader Door \u00b7 Door/Room L54", "CR-00-08": "Card Reader Door \u00b7 Door/Room L82", "CR-00-09": "Card Reader Door \u00b7 Door/Room L60A", "CR-00-10": "Card Reader, Elevator (Hall Call) \u00b7 Door/Room ELEV 3", "MD-00-01": "Motion Detector \u00b7 Door/Room L60A", "CR-00-11": "Card Reader Door \u00b7 Door/Room L55A", "WR-00-18": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L55", "DH-00-02": "Door Hardware \u00b7 Door/Room LS2", "LA-00-04": "Local Audible Alarm \u00b7 Door/Room LS2", "CR-00-12": "Card Reader Door \u00b7 Door/Room L83B", "CR-00-13": "Card Reader Door \u00b7 Door/Room L60B", "CR-00-14": "Card Reader Door \u00b7 Door/Room LT2", "CR-00-17": "Card Reader Door \u00b7 Door/Room L58", "CR-00-16": "Card Reader, Elevator (Hall Call) \u00b7 Door/Room ELEV 2", "CR-00-15": "Card Reader, Elevator (Hall Call) \u00b7 Door/Room ELEV 2", "MD-00-02": "Motion Detector \u00b7 Door/Room L60B", "WR-00-19": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L84", "WR-00-17": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L60C", "WR-00-21": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room LR6", "WR-00-15": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room LR5", "WR-00-14": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L77", "WR-00-16": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L65B", "KP-00-01": "Keypad (IDS) \u00b7 Door/Room L60A", "LCD-00-02": "LCD Camera Viewing Station \u00b7 Door/Room L60", "WR-00-01": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L76A", "DC-00-01": "Door Contact \u00b7 Door/Room LE1", "LCD-00-01": "LCD Camera Viewing Station \u00b7 Door/Room L80", "WR-00-05": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L50", "DC-00-03": "Door Contact \u00b7 Door/Room LE4", "DC-00-12": "Door Contact \u00b7 Door/Room LE2", "DC-00-11": "Door Contact \u00b7 Door/Room L57", "DC-00-10": "Door Contact \u00b7 Door/Room LE3", "DC-00-09": "Door Contact \u00b7 Door/Room L87", "KP-00-02": "Keypad (IDS) \u00b7 Door/Room L60B", "WR-00-20": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room L85B", "DC-00-08": "Door Contact \u00b7 Door/Room L59A", "DC-00-07": "Door Contact \u00b7 Door/Room LE6", "DC-00-06": "Door Contact \u00b7 Door/Room L59B", "DC-00-05": "Door Contact \u00b7 Door/Room L61", "DC-00-04": "Door Contact \u00b7 Door/Room L62", "DC-00-02": "Door Contact \u00b7 Door/Room L78"};
 
 // ── Canvas + pan/zoom state ───────────────────────────────────────────────────
 const canvas = document.getElementById("plan");
@@ -359,7 +144,7 @@ wrap.addEventListener("touchend", () => { dragging = false; lastPinchDist = null
 // ── Deep link: ?cam=K00-01 ────────────────────────────────────────────────────
 function checkDeepLink() {
   const params = new URLSearchParams(window.location.search);
-  const camId  = params.get("cam");
+  const camId  = params.get("dev") || params.get("id") || params.get("cam");
   if (camId && CAM_COORDS[camId]) {
     zoomToCamera(camId);
   } else if (camId) {
@@ -381,7 +166,7 @@ function zoomToCamera(camId) {
   offY = wh / 2 - coord.y * scale;
   applyTransform();
   showRect(coord.bx0, coord.by0, coord.bx1, coord.by1);
-  camInfo.textContent = camId;
+  camInfo.textContent = camId + (DEV_INFO[camId] ? "  —  " + DEV_INFO[camId] : "");
   camInfo.style.color = "#4fc3f7";
 }
 

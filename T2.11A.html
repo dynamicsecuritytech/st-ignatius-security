@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T2.11A — St. Ignatius Camera Plan (November 2026)</title>
+<title>T2.11A — St. Ignatius Security Device Plan (November 2026)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #1a1a2e; color: #eee; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
   #toolbar { background: #16213e; padding: 8px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #0f3460; flex-shrink: 0; }
   #toolbar h1 { font-size: 14px; color: #e94560; letter-spacing: 1px; margin-right: 10px; }
   #toolbar span { font-size: 12px; color: #aaa; }
-  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; }
+  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #zoom-controls { display: flex; gap: 6px; margin-left: auto; }
   #zoom-controls button { background: #0f3460; border: 1px solid #e94560; color: #eee; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
   #zoom-controls button:hover { background: #e94560; }
@@ -24,8 +24,9 @@
 </head>
 <body>
 <div id="toolbar">
-  <h1>ST. IGNATIUS — T2.10B</h1>
-  <div id="cam-info">No camera selected</div>
+  <h1>ST. IGNATIUS — T2.11A</h1>
+  <div id="cam-info">No device selected</div>
+  <a href="index.html" style="color:#4fc3f7;font-size:12px">Device Index</a>
   <span>Scroll/pinch to zoom · Drag to pan</span>
   <div id="zoom-controls">
     <button onclick="zoomBy(1.5)">＋</button>
@@ -47,88 +48,8 @@ const IMG_H = 5052;
 const BASE_URL = "https://dynamicsecuritytech.github.io/st-ignatius-security";
 
 // Camera coordinates on the image (pixels at 3.0x scale)
-const CAM_COORDS = {
-  "K01-02": {
-    "x": 4651,
-    "y": 1003,
-    "bx0": 4603,
-    "by0": 979,
-    "bx1": 4699,
-    "by1": 1028
-  },
-  "K01-01": {
-    "x": 4651,
-    "y": 1594,
-    "bx0": 4603,
-    "by0": 1569,
-    "bx1": 4699,
-    "by1": 1619
-  },
-  "K01-08": {
-    "x": 3776,
-    "y": 3654,
-    "bx0": 3728,
-    "by0": 3629,
-    "bx1": 3824,
-    "by1": 3679
-  },
-  "K01-09": {
-    "x": 3776,
-    "y": 3823,
-    "bx0": 3728,
-    "by0": 3798,
-    "bx1": 3824,
-    "by1": 3847
-  },
-  "K01-03": {
-    "x": 4651,
-    "y": 1423,
-    "bx0": 4603,
-    "by0": 1398,
-    "bx1": 4699,
-    "by1": 1448
-  },
-  "WR-01-01": {
-    "x": 4651,
-    "y": 1980,
-    "bx0": 4603,
-    "by0": 1955,
-    "bx1": 4699,
-    "by1": 2005
-  },
-  "WR-01-02": {
-    "x": 4651,
-    "y": 2128,
-    "bx0": 4603,
-    "by0": 2103,
-    "bx1": 4699,
-    "by1": 2153
-  },
-  "WR-01-03": {
-    "x": 3776,
-    "y": 2279,
-    "bx0": 3728,
-    "by0": 2254,
-    "bx1": 3824,
-    "by1": 2304
-  },
-  "WR-01-04": {
-    "x": 3776,
-    "y": 2420,
-    "bx0": 3728,
-    "by0": 2395,
-    "bx1": 3824,
-    "by1": 2445
-  },
-  "WR-01-05": {
-    "x": 4651,
-    "y": 2781,
-    "bx0": 4603,
-    "by0": 2756,
-    "bx1": 4699,
-    "by1": 2806
-  }
-};
+const CAM_COORDS = {"LA-01-01": {"x": 3776, "y": 1970, "bx0": 3728, "by0": 1945, "bx1": 3824, "by1": 1995}, "WR-01-01": {"x": 4651, "y": 1980, "bx0": 4603, "by0": 1955, "bx1": 4699, "by1": 2005}, "DH-01-01": {"x": 3776, "y": 2071, "bx0": 3728, "by0": 2047, "bx1": 3824, "by1": 2096}, "WR-01-02": {"x": 4651, "y": 2128, "bx0": 4603, "by0": 2103, "bx1": 4699, "by1": 2153}, "WR-01-03": {"x": 3776, "y": 2279, "bx0": 3728, "by0": 2254, "bx1": 3824, "by1": 2304}, "WR-01-04": {"x": 3776, "y": 2420, "bx0": 3728, "by0": 2395, "bx1": 3824, "by1": 2445}, "DB-01-03": {"x": 3776, "y": 2662, "bx0": 3728, "by0": 2637, "bx1": 3824, "by1": 2687}, "DB-01-04": {"x": 3776, "y": 2810, "bx0": 3728, "by0": 2785, "bx1": 3824, "by1": 2835}, "DB-01-01": {"x": 3776, "y": 2357, "bx0": 3728, "by0": 2333, "bx1": 3824, "by1": 2382}, "DB-01-02": {"x": 3776, "y": 2484, "bx0": 3728, "by0": 2460, "bx1": 3824, "by1": 2509}, "DB-01-05": {"x": 3776, "y": 2955, "bx0": 3728, "by0": 2930, "bx1": 3824, "by1": 2980}, "DH-01-02": {"x": 3776, "y": 3196, "bx0": 3728, "by0": 3171, "bx1": 3824, "by1": 3221}, "DB-01-06": {"x": 3776, "y": 3480, "bx0": 3728, "by0": 3455, "bx1": 3824, "by1": 3505}, "WR-01-05": {"x": 4651, "y": 2781, "bx0": 4603, "by0": 2756, "bx1": 4699, "by1": 2806}, "DR-01-01": {"x": 4651, "y": 2951, "bx0": 4603, "by0": 2926, "bx1": 4699, "by1": 2976}, "CR-01-04": {"x": 4651, "y": 3103, "bx0": 4603, "by0": 3078, "bx1": 4699, "by1": 3128}, "CR-01-03": {"x": 4651, "y": 3283, "bx0": 4603, "by0": 3258, "bx1": 4699, "by1": 3308}, "CR-01-02": {"x": 3776, "y": 3286, "bx0": 3728, "by0": 3261, "bx1": 3824, "by1": 3311}, "CR-01-05": {"x": 4651, "y": 3365, "bx0": 4603, "by0": 3340, "bx1": 4699, "by1": 3390}, "DB-01-07": {"x": 3776, "y": 3589, "bx0": 3728, "by0": 3564, "bx1": 3824, "by1": 3614}, "LA-01-02": {"x": 3776, "y": 3128, "bx0": 3728, "by0": 3103, "bx1": 3824, "by1": 3153}, "CR-01-01": {"x": 3776, "y": 2545, "bx0": 3728, "by0": 2520, "bx1": 3824, "by1": 2569}, "LCD-01-01": {"x": 3776, "y": 3903, "bx0": 3728, "by0": 3878, "bx1": 3824, "by1": 3927}, "LCD-01-02": {"x": 3776, "y": 3962, "bx0": 3728, "by0": 3937, "bx1": 3824, "by1": 3986}};
+const DEV_INFO = {"LA-01-01": "Local Audible Alarm \u00b7 Door/Room 179", "WR-01-01": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room 177", "DH-01-01": "Door Hardware \u00b7 Door/Room 179", "WR-01-02": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room 176C", "WR-01-03": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room 176C1", "WR-01-04": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room 176B1", "DB-01-03": "Duress Button \u00b7 Door/Room 176A", "DB-01-04": "Duress Button \u00b7 Door/Room 176A", "DB-01-01": "Duress Button \u00b7 Door/Room 176C1", "DB-01-02": "Duress Button \u00b7 Door/Room 176B", "DB-01-05": "Duress Button \u00b7 Door/Room 176", "DH-01-02": "Door Hardware \u00b7 Door/Room 178", "DB-01-06": "Duress Button \u00b7 Door/Room 175", "WR-01-05": "Integrated Lock, Wireless Card Reader \u00b7 Door/Room 176A1", "DR-01-01": "Door Release Button (Desk) \u00b7 Door/Room 176A", "CR-01-04": "Card Reader Door \u00b7 Door/Room 176A", "CR-01-03": "Card Reader Door \u00b7 Door/Room 174A", "CR-01-02": "Card Reader Door \u00b7 Door/Room 175", "CR-01-05": "Card Reader Door \u00b7 Door/Room 174C", "DB-01-07": "Duress Button \u00b7 Door/Room 174", "LA-01-02": "Local Audible Alarm \u00b7 Door/Room 178", "CR-01-01": "Card Reader Door \u00b7 Door/Room 176B", "LCD-01-01": "LCD Camera Viewing Station \u00b7 Door/Room 182", "LCD-01-02": "LCD Camera Viewing Station \u00b7 Door/Room 162"};
 
 // ── Canvas + pan/zoom state ───────────────────────────────────────────────────
 const canvas = document.getElementById("plan");
@@ -223,7 +144,7 @@ wrap.addEventListener("touchend", () => { dragging = false; lastPinchDist = null
 // ── Deep link: ?cam=K00-01 ────────────────────────────────────────────────────
 function checkDeepLink() {
   const params = new URLSearchParams(window.location.search);
-  const camId  = params.get("cam");
+  const camId  = params.get("dev") || params.get("id") || params.get("cam");
   if (camId && CAM_COORDS[camId]) {
     zoomToCamera(camId);
   } else if (camId) {
@@ -245,7 +166,7 @@ function zoomToCamera(camId) {
   offY = wh / 2 - coord.y * scale;
   applyTransform();
   showRect(coord.bx0, coord.by0, coord.bx1, coord.by1);
-  camInfo.textContent = camId;
+  camInfo.textContent = camId + (DEV_INFO[camId] ? "  —  " + DEV_INFO[camId] : "");
   camInfo.style.color = "#4fc3f7";
 }
 
