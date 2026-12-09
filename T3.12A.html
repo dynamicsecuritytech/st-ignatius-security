@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T3.12A — St. Ignatius Camera Plan (November 2026)</title>
+<title>T3.12A — St. Ignatius Security Device Plan (November 2026)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #1a1a2e; color: #eee; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
   #toolbar { background: #16213e; padding: 8px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #0f3460; flex-shrink: 0; }
   #toolbar h1 { font-size: 14px; color: #e94560; letter-spacing: 1px; margin-right: 10px; }
   #toolbar span { font-size: 12px; color: #aaa; }
-  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; }
+  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #zoom-controls { display: flex; gap: 6px; margin-left: auto; }
   #zoom-controls button { background: #0f3460; border: 1px solid #e94560; color: #eee; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
   #zoom-controls button:hover { background: #e94560; }
@@ -24,8 +24,9 @@
 </head>
 <body>
 <div id="toolbar">
-  <h1>ST. IGNATIUS — T2.10B</h1>
-  <div id="cam-info">No camera selected</div>
+  <h1>ST. IGNATIUS — T3.12A</h1>
+  <div id="cam-info">No device selected</div>
+  <a href="index.html" style="color:#4fc3f7;font-size:12px">Device Index</a>
   <span>Scroll/pinch to zoom · Drag to pan</span>
   <div id="zoom-controls">
     <button onclick="zoomBy(1.5)">＋</button>
@@ -47,40 +48,8 @@ const IMG_H = 5052;
 const BASE_URL = "https://dynamicsecuritytech.github.io/st-ignatius-security";
 
 // Camera coordinates on the image (pixels at 3.0x scale)
-const CAM_COORDS = {
-  "K02-05": {
-    "x": 5247,
-    "y": 1760,
-    "bx0": 5199,
-    "by0": 1735,
-    "bx1": 5295,
-    "by1": 1784
-  },
-  "K02-03": {
-    "x": 5247,
-    "y": 2286,
-    "bx0": 5199,
-    "by0": 2261,
-    "bx1": 5295,
-    "by1": 2311
-  },
-  "K02-04": {
-    "x": 5247,
-    "y": 2411,
-    "bx0": 5199,
-    "by0": 2387,
-    "bx1": 5295,
-    "by1": 2436
-  },
-  "K02-02": {
-    "x": 5247,
-    "y": 2871,
-    "bx0": 5199,
-    "by0": 2847,
-    "bx1": 5295,
-    "by1": 2896
-  }
-};
+const CAM_COORDS = {};
+const DEV_INFO = {};
 
 // ── Canvas + pan/zoom state ───────────────────────────────────────────────────
 const canvas = document.getElementById("plan");
@@ -175,7 +144,7 @@ wrap.addEventListener("touchend", () => { dragging = false; lastPinchDist = null
 // ── Deep link: ?cam=K00-01 ────────────────────────────────────────────────────
 function checkDeepLink() {
   const params = new URLSearchParams(window.location.search);
-  const camId  = params.get("cam");
+  const camId  = params.get("dev") || params.get("id") || params.get("cam");
   if (camId && CAM_COORDS[camId]) {
     zoomToCamera(camId);
   } else if (camId) {
@@ -197,7 +166,7 @@ function zoomToCamera(camId) {
   offY = wh / 2 - coord.y * scale;
   applyTransform();
   showRect(coord.bx0, coord.by0, coord.bx1, coord.by1);
-  camInfo.textContent = camId;
+  camInfo.textContent = camId + (DEV_INFO[camId] ? "  —  " + DEV_INFO[camId] : "");
   camInfo.style.color = "#4fc3f7";
 }
 

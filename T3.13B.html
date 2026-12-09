@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T3.13B — St. Ignatius Camera Plan (November 2026)</title>
+<title>T3.13B — St. Ignatius Security Device Plan (November 2026)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #1a1a2e; color: #eee; font-family: Arial, sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
   #toolbar { background: #16213e; padding: 8px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #0f3460; flex-shrink: 0; }
   #toolbar h1 { font-size: 14px; color: #e94560; letter-spacing: 1px; margin-right: 10px; }
   #toolbar span { font-size: 12px; color: #aaa; }
-  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; }
+  #cam-info { background: #0f3460; padding: 4px 10px; border-radius: 4px; font-size: 13px; color: #4fc3f7; min-width: 120px; max-width: 520px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #zoom-controls { display: flex; gap: 6px; margin-left: auto; }
   #zoom-controls button { background: #0f3460; border: 1px solid #e94560; color: #eee; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
   #zoom-controls button:hover { background: #e94560; }
@@ -24,8 +24,9 @@
 </head>
 <body>
 <div id="toolbar">
-  <h1>ST. IGNATIUS — T2.10B</h1>
-  <div id="cam-info">No camera selected</div>
+  <h1>ST. IGNATIUS — T3.13B</h1>
+  <div id="cam-info">No device selected</div>
+  <a href="index.html" style="color:#4fc3f7;font-size:12px">Device Index</a>
   <span>Scroll/pinch to zoom · Drag to pan</span>
   <div id="zoom-controls">
     <button onclick="zoomBy(1.5)">＋</button>
@@ -47,96 +48,8 @@ const IMG_H = 5052;
 const BASE_URL = "https://dynamicsecuritytech.github.io/st-ignatius-security";
 
 // Camera coordinates on the image (pixels at 3.0x scale)
-const CAM_COORDS = {
-  "K03-11": {
-    "x": 6182,
-    "y": 1850,
-    "bx0": 6134,
-    "by0": 1825,
-    "bx1": 6230,
-    "by1": 1875
-  },
-  "K03-22": {
-    "x": 652,
-    "y": 3542,
-    "bx0": 604,
-    "by0": 3517,
-    "bx1": 700,
-    "by1": 3567
-  },
-  "K03-18": {
-    "x": 3330,
-    "y": 4447,
-    "bx0": 3282,
-    "by0": 4422,
-    "bx1": 3378,
-    "by1": 4472
-  },
-  "K03-14": {
-    "x": 6182,
-    "y": 3866,
-    "bx0": 6134,
-    "by0": 3841,
-    "bx1": 6230,
-    "by1": 3891
-  },
-  "K03-13": {
-    "x": 6182,
-    "y": 3462,
-    "bx0": 6134,
-    "by0": 3437,
-    "bx1": 6230,
-    "by1": 3486
-  },
-  "K03-25": {
-    "x": 6182,
-    "y": 3197,
-    "bx0": 6134,
-    "by0": 3173,
-    "bx1": 6230,
-    "by1": 3222
-  },
-  "K03-12": {
-    "x": 6182,
-    "y": 2258,
-    "bx0": 6134,
-    "by0": 2233,
-    "bx1": 6230,
-    "by1": 2283
-  },
-  "K03-10": {
-    "x": 6182,
-    "y": 2366,
-    "bx0": 6134,
-    "by0": 2341,
-    "bx1": 6230,
-    "by1": 2391
-  },
-  "K03-21": {
-    "x": 652,
-    "y": 3815,
-    "bx0": 604,
-    "by0": 3790,
-    "bx1": 700,
-    "by1": 3840
-  },
-  "K03-19": {
-    "x": 2284,
-    "y": 4447,
-    "bx0": 2236,
-    "by0": 4422,
-    "bx1": 2332,
-    "by1": 4472
-  },
-  "K03-17": {
-    "x": 4321,
-    "y": 4447,
-    "bx0": 4273,
-    "by0": 4422,
-    "bx1": 4369,
-    "by1": 4472
-  }
-};
+const CAM_COORDS = {"GB-03-05": {"x": 1028, "y": 1909, "bx0": 980, "by0": 1884, "bx1": 1076, "by1": 1934}, "GB-03-03": {"x": 1531, "y": 1909, "bx0": 1483, "by0": 1884, "bx1": 1579, "by1": 1934}, "GB-03-02": {"x": 2053, "y": 1909, "bx0": 2005, "by0": 1884, "bx1": 2101, "by1": 1934}, "GB-03-04": {"x": 1174, "y": 1909, "bx0": 1126, "by0": 1884, "bx1": 1222, "by1": 1934}, "GB-03-01": {"x": 2255, "y": 1909, "bx0": 2207, "by0": 1884, "bx1": 2303, "by1": 1934}, "GB-03-08": {"x": 2496, "y": 1909, "bx0": 2448, "by0": 1884, "bx1": 2544, "by1": 1934}, "GB-03-09": {"x": 2991, "y": 1909, "bx0": 2943, "by0": 1884, "bx1": 3039, "by1": 1934}, "GB-03-10": {"x": 3484, "y": 1909, "bx0": 3436, "by0": 1884, "bx1": 3532, "by1": 1934}, "GB-03-14": {"x": 4572, "y": 1692, "bx0": 4524, "by0": 1668, "bx1": 4620, "by1": 1717}, "GB-03-15": {"x": 4572, "y": 1468, "bx0": 4524, "by0": 1443, "bx1": 4620, "by1": 1493}, "GB-03-13": {"x": 4572, "y": 1909, "bx0": 4524, "by0": 1884, "bx1": 4620, "by1": 1934}, "GB-03-12": {"x": 4356, "y": 1909, "bx0": 4308, "by0": 1884, "bx1": 4404, "by1": 1934}, "GB-03-11": {"x": 4199, "y": 1909, "bx0": 4151, "by0": 1884, "bx1": 4247, "by1": 1934}, "GB-03-06": {"x": 652, "y": 2571, "bx0": 604, "by0": 2546, "bx1": 700, "by1": 2596}, "GB-03-07": {"x": 652, "y": 3732, "bx0": 604, "by0": 3707, "bx1": 700, "by1": 3757}};
+const DEV_INFO = {"GB-03-05": "Glass Break Sensor \u00b7 Door/Room 382", "GB-03-03": "Glass Break Sensor \u00b7 Door/Room 372", "GB-03-02": "Glass Break Sensor \u00b7 Door/Room 372", "GB-03-04": "Glass Break Sensor \u00b7 Door/Room 372", "GB-03-01": "Glass Break Sensor \u00b7 Door/Room 372", "GB-03-08": "Glass Break Sensor \u00b7 Door/Room 370", "GB-03-09": "Glass Break Sensor \u00b7 Door/Room 369", "GB-03-10": "Glass Break Sensor \u00b7 Door/Room 368", "GB-03-14": "Glass Break Sensor \u00b7 Door/Room 365", "GB-03-15": "Glass Break Sensor \u00b7 Door/Room 365", "GB-03-13": "Glass Break Sensor \u00b7 Door/Room 366", "GB-03-12": "Glass Break Sensor \u00b7 Door/Room 383", "GB-03-11": "Glass Break Sensor \u00b7 Door/Room 383", "GB-03-06": "Glass Break Sensor \u00b7 Door/Room 382", "GB-03-07": "Glass Break Sensor \u00b7 Door/Room 382"};
 
 // ── Canvas + pan/zoom state ───────────────────────────────────────────────────
 const canvas = document.getElementById("plan");
@@ -231,7 +144,7 @@ wrap.addEventListener("touchend", () => { dragging = false; lastPinchDist = null
 // ── Deep link: ?cam=K00-01 ────────────────────────────────────────────────────
 function checkDeepLink() {
   const params = new URLSearchParams(window.location.search);
-  const camId  = params.get("cam");
+  const camId  = params.get("dev") || params.get("id") || params.get("cam");
   if (camId && CAM_COORDS[camId]) {
     zoomToCamera(camId);
   } else if (camId) {
@@ -253,7 +166,7 @@ function zoomToCamera(camId) {
   offY = wh / 2 - coord.y * scale;
   applyTransform();
   showRect(coord.bx0, coord.by0, coord.bx1, coord.by1);
-  camInfo.textContent = camId;
+  camInfo.textContent = camId + (DEV_INFO[camId] ? "  —  " + DEV_INFO[camId] : "");
   camInfo.style.color = "#4fc3f7";
 }
 
